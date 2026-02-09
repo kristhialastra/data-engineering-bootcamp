@@ -2,14 +2,14 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres
+    image: postgres:13
     container_name: postgres-lab
     environment:
       POSTGRES_USER: airflow                # username
       POSTGRES_PASSWORD: airflow            # password
       POSTGRES_DB: airflow                  # db name
     volumes:
-      # - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "5433:5432"
