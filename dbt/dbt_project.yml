@@ -5,3 +5,4 @@ profile: my_dbt_project
 config-version: 2
 
 model-paths: ["models"]
+seed-paths: ["seeds"]

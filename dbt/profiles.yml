@@ -8,5 +8,5 @@ my_dbt_project:
       password: airflow
       port: 5432
       dbname: airflow
-      schema: internship
+      schema: dbt_course_jaffle
       threads: 2

@@ -55,14 +55,14 @@ services:
     restart: on-failure
 
   dbt:
-    image: ghcr.io/dbt-labs/dbt-postgres:1.7.6  # use latest compatible version
+    image: ghcr.io/dbt-labs/dbt-postgres:1.7.6
     container_name: dbt-lab
     working_dir: /usr/app
     volumes:
       - ./dbt:/usr/app
+      - ./dbt/profiles.yml:/root/.dbt/profiles.yml
     depends_on:
       - postgres
-    command: tail -f /dev/null
 
 
 volumes:
