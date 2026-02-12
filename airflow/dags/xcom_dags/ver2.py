@@ -20,4 +20,4 @@ def xcom_dag_ver2():
     val = task_a()
     task_b(val)
 
-xcom_dag_ver2() 
+xcom_dag_ver2()
