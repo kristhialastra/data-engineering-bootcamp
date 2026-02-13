@@ -1,0 +1,7 @@
+sources:
+  - name: jaffle_shop
+    database: airflow
+    schema: dbt_course_jaffle
+    tables:
+      - name: jaffle_shop_customers
+      - name: jaffle_shop_orders

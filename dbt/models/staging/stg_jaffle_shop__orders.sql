@@ -4,4 +4,7 @@ select
     "ORDER_DATE" as order_date,
     "STATUS" as status
 
-from {{ ref('jaffle_shop_orders') }} --- It means "grab the table that was created from my seed named jaffle_shop_orders." No need to hardcode any schema name, dbt figures it out automatically.
+--- previously'jaffle_shop_orders' to "grab the table that was created from my seed named jaffle_shop_orders." No need to hardcode any schema name, dbt figures it out automatically.
+
+--- refactored version
+from {{ source('jaffle_shop', 'jaffle_shop_orders') }}
