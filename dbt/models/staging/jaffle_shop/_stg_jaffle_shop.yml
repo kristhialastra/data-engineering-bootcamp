@@ -17,7 +17,7 @@ models:
           - unique
           - not_null
       - name: status
-        description: Current fulfillment status of the order. Must be one of the accepted values (placed, shipped, completed, returned, return_pending).
+        description: '{{doc("order_status")}}'
         tests:
           - accepted_values:
               values: ['placed', 'shipped', 'completed', 'returned', 'return_pending']
