@@ -7,3 +7,17 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: stg_jaffle_shop__orders
+    description: Staged and cleaned order data from the Jaffle Shop source. One row per order.
+    columns:
+      - name: order_id
+        description: Unique identifier for each order. Primary key of this model.
+        tests:
+          - unique
+          - not_null
+      - name: status
+        description: Current fulfillment status of the order. Must be one of the accepted values (placed, shipped, completed, returned, return_pending).
+        tests:
+          - accepted_values:
+              values: ['placed', 'shipped', 'completed', 'returned', 'return_pending']
