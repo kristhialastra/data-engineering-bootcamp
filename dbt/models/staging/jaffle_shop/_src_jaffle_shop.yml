@@ -9,7 +9,7 @@ sources:
         columns:
           - name: id
             description: Primary key of the customers table. Unique identifier for each customer.
-            data_tests:
+            tests:
               - unique
               - not_null
 
