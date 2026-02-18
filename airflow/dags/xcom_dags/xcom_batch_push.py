@@ -1,27 +1,28 @@
 from airflow.decorators import dag, task
 from datetime import datetime
 
-@dag(start_date=datetime(2025, 2, 9),  
+@dag(
+    start_date=datetime(2025, 2, 9),  
     schedule='@daily', 
-    description='xcom ti method',)
-
-def xcom_dag_ver3_mto():
+    description='Demonstrates XCom push and pull using the TaskInstance (ti) method to share data between tasks',
+)
+def xcom_batch_push_dag():
 
     @task
-    def task_a(ti):
+    def push_values_to_xcom(ti):
         val = {
             "val_1": 42,
             "val_2": 43
         }
-        # ^^ must be json serializable, because it will be stored in the database. mag-eerror if not.
-        #sqlite, until 2 gb. postgres, until 1 gb only. mysql, 64mb only.
+        # Must be JSON serializable kasi stored sa database
+        # sqlite: up to 2GB | postgres: up to 1GB | mysql: up to 64MB only
         ti.xcom_push(key='my_key', value=val)
 
     @task
-    def task_b(ti):
-        vals = ti.xcom_pull(task_ids='task_a', key='my_key')
+    def pull_and_print_xcom_values(ti):
+        vals = ti.xcom_pull(task_ids='push_values_to_xcom', key='my_key')
         print(vals)
 
-    task_a() >> task_b()
+    push_values_to_xcom() >> pull_and_print_xcom_values()
     
-xcom_dag_ver3_mto() 
+xcom_batch_push_dag()
