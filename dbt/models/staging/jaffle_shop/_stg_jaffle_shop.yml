@@ -1,0 +1,9 @@
+models:
+  - name: stg_jaffle_shop__customers
+    description: Staged and cleaned customer data from the Jaffle Shop source. One row per customer.
+    columns:
+      - name: customer_id
+        description: Unique identifier for each customer. Primary key of this model.
+        tests:
+          - unique
+          - not_null

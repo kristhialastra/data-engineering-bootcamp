@@ -2,14 +2,14 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres
+    image: postgres:13
     container_name: postgres-lab
     environment:
       POSTGRES_USER: airflow                # username
       POSTGRES_PASSWORD: airflow            # password
       POSTGRES_DB: airflow                  # db name
     volumes:
-      # - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql/data
       - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "5433:5432"
@@ -55,14 +55,14 @@ services:
     restart: on-failure
 
   dbt:
-    image: ghcr.io/dbt-labs/dbt-postgres:1.7.6  # use latest compatible version
+    image: ghcr.io/dbt-labs/dbt-postgres:1.7.6
     container_name: dbt-lab
     working_dir: /usr/app
     volumes:
       - ./dbt:/usr/app
+      - ./dbt/profiles.yml:/root/.dbt/profiles.yml
     depends_on:
       - postgres
-    command: tail -f /dev/null
 
 
 volumes:

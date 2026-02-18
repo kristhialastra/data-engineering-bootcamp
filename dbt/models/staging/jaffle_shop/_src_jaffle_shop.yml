@@ -1,0 +1,10 @@
+sources:
+  - name: jaffle_shop
+    description: Raw source data from the Jaffle Shop transactional database, loaded into the dbt_course_jaffle schema.
+    database: airflow
+    schema: dbt_course_jaffle
+    tables:
+      - name: jaffle_shop_customers
+        description: Raw customer records from the Jaffle Shop, including customer identifiers and personal details.
+      - name: jaffle_shop_orders
+        description: Raw order records from the Jaffle Shop, including order status and associated customer references.
