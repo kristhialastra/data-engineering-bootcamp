@@ -6,5 +6,20 @@ sources:
     tables:
       - name: jaffle_shop_customers
         description: Raw customer records from the Jaffle Shop, including customer identifiers and personal details.
+        columns:
+          - name: id
+            description: Primary key of the customers table. Unique identifier for each customer.
+            data_tests:
+              - unique
+              - not_null
+
       - name: jaffle_shop_orders
         description: Raw order records from the Jaffle Shop, including order status and associated customer references.
+        loaded_at_field: _etl_loaded_at
+        freshness:
+          warn_after:
+            count: 24
+            period: hour
+          error_after:
+            count: 48
+            period: hour
