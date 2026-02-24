@@ -1,0 +1,6 @@
+sources:
+  - name: stripe
+    database: airflow
+    schema: dbt_course_jaffle
+    tables:
+      - name: jaffle_shop_payments

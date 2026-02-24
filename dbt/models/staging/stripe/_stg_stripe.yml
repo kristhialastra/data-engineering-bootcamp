@@ -1,0 +1,19 @@
+models:
+  - name: stg_stripe__payments
+    description: Staged and cleaned payment data from Stripe. One row per payment. Amounts are converted from cents to dollars.
+    columns:
+      - name: payment_id
+        description: Unique identifier for each payment. Primary key of this model.
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: Foreign key to stg_jaffle_shop__orders. Indicates which order this payment belongs to.
+      - name: payment_method
+        description: '{{ doc("payment_method") }}'
+      - name: status
+        description: Current processing status of the payment.
+      - name: amount
+        description: Payment amount in dollars. Converted from cents in the raw source.
+      - name: created_at
+        description: Timestamp of when the payment was created in Stripe.
