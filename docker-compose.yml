@@ -27,6 +27,7 @@ services:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/datasets:/opt/airflow/datasets
       - ./airflow/logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - "8080:8080"
     command: webserver
@@ -44,6 +45,7 @@ services:
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/datasets:/opt/airflow/datasets
       - ./airflow/logs:/opt/airflow/logs
+      - /var/run/docker.sock:/var/run/docker.sock
     command: scheduler
 
   python-app:
@@ -63,6 +65,8 @@ services:
       - ./dbt/profiles.yml:/root/.dbt/profiles.yml
     depends_on:
       - postgres
+    entrypoint: ["tail", "-f", "/dev/null"]
+    restart: unless-stopped
 
 
 volumes:
